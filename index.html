@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi Kasir Toko AuliaSoft A-POS</title>
+  <meta name="description" content="Aplikasi kasir toko AuliaSoft A-POS untuk transaksi penjualan, stok barang, pembayaran, laporan, product knowledge, pricing, testimoni, dan kontak." />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root{
+      --green:#118c63;
+      --green-dark:#0e6f50;
+      --green-soft:#e8fbf3;
+      --blue:#2563eb;
+      --blue-dark:#1d4ed8;
+      --navy:#111827;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --bg:#f8fafc;
+      --soft:#f3f4f6;
+      --card:#ffffff;
+      --gold:#f4b400;
+      --shadow:0 10px 30px rgba(15,23,42,.06);
+      --radius:24px;
+      --max:1240px;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:Arial, Helvetica, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.65;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    .container{
+      width:min(92%, var(--max));
+      margin:auto;
+    }
+
+    /* =========================
+       NAVBAR
+    ========================= */
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:999;
+      background:rgba(255,255,255,.96);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--line);
+      box-shadow:0 2px 10px rgba(0,0,0,.03);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      min-height:78px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+      flex:1;
+    }
+
+    .brand-logo{
+      width:54px;
+      height:54px;
+      object-fit:contain;
+      flex-shrink:0;
+    }
+
+    .brand-text{
+      min-width:0;
+    }
+
+    .brand-text h1{
+      font-size:1rem;
+      line-height:1.2;
+      color:var(--navy);
+      font-weight:800;
+      margin-bottom:2px;
+    }
+
+    .brand-text p{
+      font-size:.82rem;
+      color:var(--muted);
+      line-height:1.3;
+    }
+
+    .nav-menu{
+      display:flex;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .nav-menu a{
+      font-size:.95rem;
+      color:#374151;
+      font-weight:600;
+      transition:.2s ease;
+      white-space:nowrap;
+    }
+
+    .nav-menu a:hover{
+      color:var(--blue);
+    }
+
+    .menu-toggle{
+      display:none;
+      border:none;
+      background:#fff;
+      width:44px;
+      height:44px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      font-size:1.2rem;
+      cursor:pointer;
+      color:var(--navy);
+      flex-shrink:0;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+    .hero{
+      padding:80px 0 72px;
+      background:linear-gradient(135deg,#eefdf5 0%,#f5fbff 100%);
+      border-bottom:1px solid #e9eef4;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:34px;
+      align-items:center;
+    }
+
+    .hero-logo-wrap{
+      margin-bottom:18px;
+    }
+
+    .hero-logo{
+      width:min(100%, 180px);
+      height:auto;
+      object-fit:contain;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:10px 16px;
+      border-radius:999px;
+      background:var(--green-soft);
+      color:var(--green-dark);
+      font-size:.88rem;
+      font-weight:700;
+      margin-bottom:16px;
+    }
+
+    .hero h2{
+      font-size:clamp(2.1rem,5vw,4rem);
+      line-height:1.08;
+      color:var(--navy);
+      margin-bottom:16px;
+      font-weight:800;
+    }
+
+    .hero p{
+      font-size:1rem;
+      color:var(--muted);
+      max-width:760px;
+      margin-bottom:24px;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:14px 22px;
+      border-radius:999px;
+      font-weight:700;
+      transition:.2s ease;
+    }
+
+    .btn-primary{
+      background:var(--green);
+      color:#fff;
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px);
+    }
+
+    .btn-outline{
+      background:#fff;
+      color:var(--green-dark);
+      border:1px solid #bde6d4;
+    }
+
+    .summary-card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+
+    .summary-card h3{
+      font-size:1.25rem;
+      color:var(--navy);
+      margin-bottom:14px;
+    }
+
+    .summary-card ul{
+      padding-left:18px;
+      color:#374151;
+    }
+
+    .summary-card li{
+      margin-bottom:10px;
+    }
+
+    /* =========================
+       GLOBAL SECTION
+    ========================= */
+    section{
+      padding:78px 0;
+    }
+
+    .section-head{
+      text-align:center;
+      max-width:860px;
+      margin:0 auto 34px;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      background:var(--green-soft);
+      color:var(--green-dark);
+      font-size:.84rem;
+      font-weight:700;
+      margin-bottom:14px;
+    }
+
+    .section-head h2{
+      font-size:clamp(1.9rem,3vw,2.8rem);
+      line-height:1.2;
+      color:var(--navy);
+      margin-bottom:12px;
+      font-weight:800;
+    }
+
+    .section-head p{
+      color:var(--muted);
+      font-size:1rem;
+    }
+
+    .grid-4{
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:20px;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:20px;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:20px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:24px;
+      box-shadow:var(--shadow);
+      height:100%;
+    }
+
+    .icon{
+      width:50px;
+      height:50px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      background:var(--green-soft);
+      color:var(--green-dark);
+      font-weight:800;
+      margin-bottom:14px;
+    }
+
+    .number{
+      width:44px;
+      height:44px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:var(--green-soft);
+      color:var(--green-dark);
+      font-weight:800;
+      margin-bottom:14px;
+    }
+
+    .card h3,
+    .card h4{
+      color:var(--navy);
+      margin-bottom:10px;
+      font-size:1.05rem;
+    }
+
+    .card p{
+      color:var(--muted);
+      font-size:.96rem;
+    }
+
+    .card ul{
+      padding-left:18px;
+      color:#374151;
+    }
+
+    .card li{
+      margin-bottom:8px;
+    }
+
+    .pk-card p{
+      min-height:88px;
+    }
+
+    /* =========================
+       PRICING
+    ========================= */
+    .pricing-section{
+      background:var(--soft);
+      padding:90px 0;
+    }
+
+    .pricing-header{
+      text-align:center;
+      margin-bottom:42px;
+    }
+
+    .pricing-header h2{
+      font-size:clamp(2rem,3vw,3rem);
+      color:#1f2937;
+      margin-bottom:10px;
+      font-weight:800;
+    }
+
+    .pricing-header p{
+      color:#6b7280;
+      font-size:1.02rem;
+    }
+
+    .pricing-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:28px;
+      align-items:stretch;
+    }
+
+    .pricing-card{
+      background:#fff;
+      border-radius:28px;
+      padding:34px 32px 30px;
+      box-shadow:0 8px 24px rgba(15,23,42,.04);
+      position:relative;
+      border:2px solid transparent;
+      display:flex;
+      flex-direction:column;
+      min-height:520px;
+    }
+
+    .pricing-card.featured{
+      border:2px solid var(--blue);
+    }
+
+    .ribbon{
+      position:absolute;
+      top:14px;
+      right:-2px;
+      background:var(--blue);
+      color:#fff;
+      font-size:.88rem;
+      font-weight:700;
+      padding:8px 15px;
+      border-top-right-radius:18px;
+      border-bottom-left-radius:18px;
+      transform:rotate(8deg);
+    }
+
+    .plan-name{
+      font-size:1.08rem;
+      font-weight:500;
+      color:#222;
+      letter-spacing:.3px;
+      text-transform:uppercase;
+      margin-bottom:16px;
+    }
+
+    .plan-price{
+      font-size:3.1rem;
+      font-weight:800;
+      color:var(--blue);
+      line-height:1.1;
+      margin-bottom:12px;
+    }
+
+    .plan-desc{
+      color:#4b5563;
+      font-size:1rem;
+      margin-bottom:20px;
+      min-height:48px;
+    }
+
+    .feature-list{
+      list-style:none;
+      margin-bottom:32px;
+    }
+
+    .feature-list li{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      color:#374151;
+      font-size:1rem;
+      margin-bottom:12px;
+      line-height:1.5;
+    }
+
+    .check{
+      min-width:20px;
+      width:20px;
+      height:20px;
+      border:2px solid #3b82f6;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#3b82f6;
+      font-size:.78rem;
+      font-weight:700;
+      margin-top:2px;
+    }
+
+    .plan-btn{
+      margin-top:auto;
+      display:block;
+      width:100%;
+      text-align:center;
+      padding:14px 18px;
+      border-radius:10px;
+      border:2px solid var(--blue);
+      font-weight:500;
+      font-size:1rem;
+      color:var(--blue);
+      background:#fff;
+      transition:.2s ease;
+    }
+
+    .plan-btn:hover{
+      background:var(--blue);
+      color:#fff;
+    }
+
+    .pricing-card.featured .plan-btn{
+      background:var(--blue);
+      color:#fff;
+    }
+
+    .pricing-card.featured .plan-btn:hover{
+      background:var(--blue-dark);
+      border-color:var(--blue-dark);
+    }
+
+    /* =========================
+       TESTIMONI
+    ========================= */
+    .testimoni-section{
+      background:#ffffff;
+    }
+
+    .testimoni-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:20px;
+    }
+
+    .testimoni-card{
+      background:#fff;
+      border:1px solid #e8edf3;
+      border-radius:22px;
+      box-shadow:0 10px 24px rgba(15,23,42,.04);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      min-height:350px;
+    }
+
+    .testimoni-body{
+      padding:20px 20px 14px;
+      flex:1;
+    }
+
+    .testimoni-top{
+      display:flex;
+      align-items:flex-start;
+      gap:14px;
+      margin-bottom:14px;
+    }
+
+    .avatar{
+      width:54px;
+      height:54px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      font-weight:800;
+      color:#fff;
+      background:linear-gradient(135deg,#60a5fa,#2563eb);
+      flex-shrink:0;
+      font-size:1rem;
+    }
+
+    .testimoni-name{
+      font-size:1.05rem;
+      font-weight:700;
+      color:#374151;
+      line-height:1.3;
+      margin-bottom:2px;
+    }
+
+    .testimoni-sub{
+      font-size:.9rem;
+      color:#6b7280;
+    }
+
+    .stars{
+      color:var(--gold);
+      font-size:1.05rem;
+      letter-spacing:2px;
+      margin:10px 0 6px;
+    }
+
+    .views{
+      color:#9ca3af;
+      font-size:.92rem;
+      margin-left:8px;
+    }
+
+    .quote-title{
+      font-size:1rem;
+      font-weight:700;
+      color:#374151;
+      margin:12px 0 8px;
+      line-height:1.45;
+    }
+
+    .quote-body{
+      font-size:.95rem;
+      color:#6b7280;
+      line-height:1.65;
+      margin-bottom:14px;
+    }
+
+    .read-more{
+      font-size:.92rem;
+      color:#6b7280;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .testimoni-footer{
+      border-top:1px solid #eef2f7;
+      padding:12px 20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:.9rem;
+      color:#9ca3af;
+    }
+
+    .verified{
+      color:#2563eb;
+      font-weight:700;
+    }
+
+    /* =========================
+       FAQ
+    ========================= */
+    .faq-wrap{
+      display:grid;
+      gap:16px;
+    }
+
+    .faq-item{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+
+    .faq-question{
+      width:100%;
+      background:#fff;
+      border:none;
+      padding:22px 24px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      text-align:left;
+      font-size:1.02rem;
+      font-weight:700;
+      color:var(--navy);
+      cursor:pointer;
+    }
+
+    .faq-icon{
+      min-width:42px;
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:#f1f5f9;
+      color:var(--green-dark);
+      font-size:1.3rem;
+    }
+
+    .faq-item.active .faq-icon{
+      background:var(--green-soft);
+    }
+
+    .faq-answer{
+      max-height:0;
+      overflow:hidden;
+      transition:max-height .35s ease;
+      padding:0 24px;
+    }
+
+    .faq-content{
+      padding:0 0 24px;
+      color:var(--muted);
+    }
+
+    .bank-box{
+      margin-top:14px;
+      background:#f8fafc;
+      border:1px dashed #cbd5e1;
+      border-radius:18px;
+      padding:16px;
+    }
+
+    .bank-box p{
+      margin:6px 0;
+      color:#0f172a;
+    }
+
+    /* =========================
+       CTA
+    ========================= */
+    .cta{
+      background:linear-gradient(135deg,var(--green) 0%,var(--green-dark) 100%);
+      color:#fff;
+      border-radius:30px;
+      padding:34px;
+      box-shadow:var(--shadow);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .cta h2{
+      font-size:clamp(1.6rem,3vw,2.2rem);
+      margin-bottom:8px;
+    }
+
+    .cta p{
+      color:#dcfce7;
+      max-width:760px;
+    }
+
+    /* =========================
+       CONTACT
+    ========================= */
+    .contact-section{
+      padding:80px 0;
+      background:#f8fafc;
+    }
+
+    .contact-wrapper{
+      background:#fff;
+      border:1px solid #e2e8f0;
+      border-radius:28px;
+      padding:36px;
+      box-shadow:0 14px 36px rgba(15,23,42,0.06);
+    }
+
+    .contact-header{
+      max-width:820px;
+      margin-bottom:28px;
+    }
+
+    .section-badge{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      background:#ccfbf1;
+      color:#115e59;
+      font-size:.85rem;
+      font-weight:700;
+      margin-bottom:14px;
+    }
+
+    .contact-header h2{
+      font-size:clamp(2rem,4vw,3rem);
+      line-height:1.15;
+      color:#0f172a;
+      margin-bottom:14px;
+    }
+
+    .contact-header p{
+      color:#475569;
+      font-size:1rem;
+      line-height:1.8;
+    }
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+    }
+
+    .contact-card{
+      display:flex;
+      align-items:flex-start;
+      gap:16px;
+      background:#fff;
+      border:1px solid #e2e8f0;
+      border-radius:22px;
+      padding:22px;
+      box-shadow:0 10px 24px rgba(15,23,42,0.04);
+    }
+
+    .contact-card-full{
+      grid-column:span 2;
+    }
+
+    .contact-icon{
+      min-width:52px;
+      width:52px;
+      height:52px;
+      border-radius:16px;
+      background:#ecfdf5;
+      display:grid;
+      place-items:center;
+      font-size:1.3rem;
+    }
+
+    .contact-card h3{
+      font-size:1.08rem;
+      color:#0f172a;
+      margin-bottom:8px;
+    }
+
+    .contact-card p{
+      color:#475569;
+      line-height:1.8;
+      margin:0;
+    }
+
+    .contact-card a{
+      color:#0f766e;
+      font-weight:600;
+    }
+
+    .contact-card a:hover{
+      text-decoration:underline;
+    }
+
+    footer{
+      padding:36px 0 42px;
+      color:var(--muted);
+    }
+
+    .footer-wrap{
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      flex-wrap:wrap;
+      border-top:1px solid var(--line);
+      padding-top:24px;
+    }
+
+    .footer-wrap strong{
+      color:var(--navy);
+    }
+
+    @media (max-width:1100px){
+      .grid-4{
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+
+    @media (max-width:1024px){
+      .hero-grid,
+      .grid-3,
+      .grid-2,
+      .testimoni-grid{
+        grid-template-columns:1fr 1fr;
+      }
+    }
+
+    @media (max-width:992px){
+      .pricing-grid{
+        grid-template-columns:1fr;
+      }
+
+      .pricing-card{
+        min-height:auto;
+      }
+
+      .plan-price{
+        font-size:2.5rem;
+      }
+    }
+
+    @media (max-width:860px){
+      .menu-toggle{
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+      }
+
+      .nav{
+        min-height:74px;
+        flex-wrap:wrap;
+      }
+
+      .nav-menu{
+        width:100%;
+        display:none;
+        flex-direction:column;
+        align-items:flex-start;
+        gap:14px;
+        padding:8px 0 18px;
+      }
+
+      .nav-menu.show{
+        display:flex;
+      }
+    }
+
+    @media (max-width:768px){
+      .contact-wrapper{
+        padding:24px;
+      }
+
+      .contact-grid{
+        grid-template-columns:1fr;
+      }
+
+      .contact-card-full{
+        grid-column:span 1;
+      }
+
+      .hero-grid,
+      .grid-4,
+      .grid-3,
+      .grid-2,
+      .testimoni-grid{
+        grid-template-columns:1fr;
+      }
+
+      .hero{
+        padding:68px 0 56px;
+      }
+
+      section{
+        padding:58px 0;
+      }
+
+      .brand-logo{
+        width:50px;
+        height:50px;
+      }
+
+      .brand-text h1{
+        font-size:.95rem;
+      }
+
+      .brand-text p{
+        font-size:.78rem;
+      }
+
+      .hero-logo{
+        width:min(100%, 160px);
+      }
+
+      .pricing-header h2{
+        font-size:2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <img src="logo.png" alt="Logo AuliaSoft" class="brand-logo" />
+        <div class="brand-text">
+          <h1>Aplikasi Kasir Toko AuliaSoft A-POS</h1>
+          <p>Transaksi, Stok, dan Laporan dalam Satu Sistem</p>
+        </div>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle">☰</button>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="#home">Beranda</a>
+        <a href="#about">Tentang</a>
+        <a href="#services">Keunggulan</a>
+        <a href="#features">Fitur</a>
+        <a href="#pricing">Harga</a>
+        <a href="#testimoni">Testimoni</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact-detail">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-logo-wrap">
+          <img src="logo.png" alt="Logo AuliaSoft" class="hero-logo" />
+        </div>
+        <span class="badge">Aplikasi Kasir Toko Desktop</span>
+        <h2>Kelola transaksi toko dengan alur operasional yang lebih rapi dan efisien.</h2>
+        <p>
+          AuliaSoft A-POS membantu proses penjualan, pembelian, pengelolaan stok,
+          pembayaran, dan laporan usaha toko dalam satu sistem yang terintegrasi.
+        </p>
+        <div class="hero-actions">
+          <a href="#pricing" class="btn btn-primary">Lihat Harga</a>
+          <a href="#contact-detail" class="btn btn-outline">Hubungi Kami</a>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <h3>Ringkasan Aplikasi Kasir Toko</h3>
+        <ul>
+          <li>Aplikasi Toko UMKM A-POS</li>
+          <li>Sistem kasir toko berbasis desktop</li>
+          <li>Inventory management dan multi payment</li>
+          <li>Transaksi penjualan dan pembelian</li>
+          <li>Dashboard owner dan laporan toko</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Tentang Aplikasi</span>
+        <h2>Fokus pada kebutuhan aplikasi kasir toko.</h2>
+        <p>
+          AuliaSoft A-POS digunakan untuk membantu operasional toko, mulai dari transaksi
+          penjualan, pembelian barang, stok, pembayaran, sampai pemantauan laporan usaha.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Yang ditampilkan pada aplikasi</h3>
+          <ul>
+            <li>Full Akuntansi</li>
+            <li>Lisensi Multi User 1 jaringan LAN</li>
+            <li>Offline</li>
+            <li>Dashboard Pengurus / Owner</li>
+            <li>18 bulan support dan service gratis untuk core aplikasi</li>
+            <li>Dashboard Web Online HP (optional)</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Fokus penggunaan</h3>
+          <ul>
+            <li>Transaksi penjualan toko</li>
+            <li>Pembelian barang dari supplier</li>
+            <li>Pengelolaan stok barang</li>
+            <li>Pembayaran tunai dan non-tunai</li>
+            <li>Laporan penjualan dan pembelian</li>
+            <li>Monitoring usaha oleh pemilik toko</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Keunggulan</span>
+        <h2>Bagian inti yang mendukung operasional kasir toko.</h2>
+        <p>Semua bagian berikut diarahkan khusus untuk aplikasi kasir toko.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="icon">01</div>
+          <h4>Transaksi Kasir</h4>
+          <p>Memproses transaksi penjualan dengan lebih cepat dan rapi di meja kasir.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">02</div>
+          <h4>Stok Barang</h4>
+          <p>Membantu pengelolaan stok, harga barang, diskon, dan pergerakan barang.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">03</div>
+          <h4>Pembayaran</h4>
+          <p>Mendukung pembayaran tunai, transfer, pembayaran digital, dan sistem kredit.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">04</div>
+          <h4>Laporan Toko</h4>
+          <p>Owner dapat melihat hasil penjualan, pembelian, stok, dan laporan keuangan toko.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="product-knowledge">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">12 Product Knowledge</span>
+        <h2>12 product knowledge aplikasi kasir toko AuliaSoft A-POS.</h2>
+        <p>Disusun berdasarkan kategori product knowledge yang relevan untuk aplikasi kasir toko.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card pk-card">
+          <div class="number">01</div>
+          <h4>Fitur Produk</h4>
+          <p>Fitur utama mencakup transaksi kasir, stok barang, pembayaran, laporan, dan dashboard owner.</p>
+        </div>
+
+        <div class="card pk-card">
+          <div class="number">02</div>
+          <h4>Manfaat Produk</h4>
+          <p>Aplikasi membantu transaksi lebih cepat, stok lebih rapi, dan laporan toko lebih mudah dipantau.</p>
+        </div>
+
+        <div class="card pk-card">
+          <div class="number">03</div>
+          <h4>Penggunaan Produk</h4>
+          <p>Digunakan untuk operasional toko sehari-hari, mulai dari penjualan hingga monitoring usaha.</p>
+        </div>
+
+        <div class="card pk-card">
+          <div class="number">04</div>
+          <h4>Harga Produk</h4>
+          <p>Harga paket ditampilkan agar pengguna memahami pilihan layanan yang tersedia untuk toko.</p>
+        </div>
+
+        <div class="card pk-card">
+          <div class="number">05</div>
+          <h4>Ketersediaan Produk</h4>
+          <p>Tersedia paket utama dan opsi tambahan yang dapat dipilih sesuai kebutuhan operasional toko.</p>
+        </div>
+
+        <div class="card pk-card">
+          <div class="number">06</div>
+          <h4>Garansi Produk</h4>
+          <p>Support, service, dan pendampingan penggunaan menjadi bagian penting dalam layanan produk.</p>
+        </div>
+
+        <div class="card pk-card">
+          <div class="number">07</div>
+          <h4>Kesesuaian Produk</h4>
+          <p>Cocok digunakan pada desktop, jaringan LAN, dan mendukung pemantauan laporan owner.</p>
+        </div>
+
+        <div class="card pk-card">
+          <div class="number">08</div>
+          <h4>Sejarah dan Merek Produk</h4>
+          <p>AuliaSoft diposisikan sebagai brand aplikasi yang membantu pengelolaan toko dan usaha.</p>
+        </div>
+
+        <div class="card pk-card">
+          <div class="number">09</div>
+          <h4>Umpan Balik dan Ulasan</h4>
+          <p>Bagian ini menekankan pentingnya pengalaman pengguna terhadap kemudahan transaksi dan operasional toko.</p>
+        </div>
+
+        <div class="card pk-card">
+          <div class="number">10</div>
+          <h4>Product Support and Service</h4>
+          <p>Dukungan layanan membantu pengguna menjalankan aplikasi dengan lebih aman, stabil, dan terarah.</p>
+        </div>
+
+        <div class="card pk-card">
+          <div class="number">11</div>
+          <h4>Product Use Case</h4>
+          <p>Use case menggambarkan penerapan aplikasi secara nyata dalam kegiatan operasional toko.</p>
+        </div>
+
+        <div class="card pk-card">
+          <div class="number">12</div>
+          <h4>Nilai Operasional Produk</h4>
+          <p>Produk membantu pengelolaan toko menjadi lebih efisien, teratur, dan mudah dipantau.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Fitur</span>
+        <h2>Fitur utama yang mendukung operasional kasir toko.</h2>
+        <p>Bagian ini hanya menyorot fitur yang relevan untuk aplikasi kasir toko.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h4>POS Desktop System</h4>
+          <ul>
+            <li>Fast Checkout</li>
+            <li>Multi POS Kasir</li>
+            <li>Multi Payment</li>
+            <li>Multi Cashier</li>
+            <li>Keyboard Shortcut</li>
+            <li>Offline Desktop</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>Inventory Management</h4>
+          <ul>
+            <li>Stock Control</li>
+            <li>Multi Price</li>
+            <li>Multi Discount</li>
+            <li>Auto Reorder</li>
+            <li>Expiry Tracking</li>
+            <li>Fast Moving</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>Laporan dan Dashboard</h4>
+          <ul>
+            <li>Full Akuntansi</li>
+            <li>Kas masuk-keluar</li>
+            <li>Arus kas</li>
+            <li>Neraca</li>
+            <li>Laba rugi</li>
+            <li>Dashboard Owner</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="pricing-section">
+    <div class="container">
+      <div class="pricing-header">
+        <h2>Paket Harga AuliaSoft POS</h2>
+        <p>Pilih paket terbaik sesuai kebutuhan bisnis Anda</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="plan-name">BASIC</div>
+          <div class="plan-price">Rp 149.999</div>
+          <div class="plan-desc">Solusi awal untuk usaha kecil</div>
+
+          <ul class="feature-list">
+            <li><span class="check">✓</span><span>Single outlet</span></li>
+            <li><span class="check">✓</span><span>Toko Online</span></li>
+            <li><span class="check">✓</span><span>Kasir Online</span></li>
+            <li><span class="check">✓</span><span>Manajemen Stok</span></li>
+            <li><span class="check">✓</span><span>Laporan</span></li>
+          </ul>
+
+          <a href="#contact-detail" class="plan-btn">Lihat Selengkapnya</a>
+        </div>
+
+        <div class="pricing-card featured">
+          <div class="ribbon">BEST</div>
+          <div class="plan-name">STANDARD</div>
+          <div class="plan-price">Rp 349.999</div>
+          <div class="plan-desc">Paket lengkap untuk bisnis berkembang</div>
+
+          <ul class="feature-list">
+            <li><span class="check">✓</span><span>Multi outlet</span></li>
+            <li><span class="check">✓</span><span>Kasir Advanced</span></li>
+            <li><span class="check">✓</span><span>Inventory (COGS)</span></li>
+            <li><span class="check">✓</span><span>CRM</span></li>
+            <li><span class="check">✓</span><span>Akuntansi</span></li>
+          </ul>
+
+          <a href="#contact-detail" class="plan-btn">Lihat Selengkapnya</a>
+        </div>
+
+        <div class="pricing-card">
+          <div class="plan-name">PREMIUM</div>
+          <div class="plan-price">Rp 749.999</div>
+          <div class="plan-desc">Solusi full untuk bisnis skala besar</div>
+
+          <ul class="feature-list">
+            <li><span class="check">✓</span><span>Multi outlet</span></li>
+            <li><span class="check">✓</span><span>Omnichannel</span></li>
+            <li><span class="check">✓</span><span>Payroll</span></li>
+            <li><span class="check">✓</span><span>Inventory advanced</span></li>
+            <li><span class="check">✓</span><span>Akuntansi lengkap</span></li>
+          </ul>
+
+          <a href="#contact-detail" class="plan-btn">Lihat Selengkapnya</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimoni" class="testimoni-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">Testimoni</span>
+        <h2>Cuplikan testimoni pengguna AuliaSoft.</h2>
+        <p>Bagian ini menampilkan contoh testimoni yang terlihat pada halaman testimoni AuliaSoft.</p>
+      </div>
+
+      <div class="testimoni-grid">
+        <div class="testimoni-card">
+          <div class="testimoni-body">
+            <div class="testimoni-top">
+              <div class="avatar">KB</div>
+              <div>
+                <div class="testimoni-name">KKMP bojong nangka</div>
+                <div class="testimoni-sub">KKMP bojong nangka</div>
+              </div>
+            </div>
+            <div class="stars">★★★★★ <span class="views">(222 views)</span></div>
+            <div class="quote-title">"KKMP bojong nangka"</div>
+            <div class="quote-body">
+              Nama usaha: KKMP bojong nangka. Alamat usaha tercantum pada halaman testimoni, disertai informasi kontak pengguna.
+            </div>
+          </div>
+          <div class="testimoni-footer">
+            <span>01 Feb 2026</span>
+            <span class="verified">Verified ✓</span>
+          </div>
+        </div>
+
+        <div class="testimoni-card">
+          <div class="testimoni-body">
+            <div class="testimoni-top">
+              <div class="avatar">KC</div>
+              <div>
+                <div class="testimoni-name">KKMP Cengkareng Barat</div>
+                <div class="testimoni-sub">KKMP Cengkareng Barat</div>
+              </div>
+            </div>
+            <div class="stars">★★★★★ <span class="views">(229 views)</span></div>
+            <div class="quote-title">"KKMP Cengkareng Barat"</div>
+            <div class="quote-body">
+              Nama usaha dan alamat pengguna ditampilkan pada halaman testimoni sebagai bagian dari data profil dan pengalaman layanan.
+            </div>
+          </div>
+          <div class="testimoni-footer">
+            <span>31 Jan 2026</span>
+            <span class="verified">Verified ✓</span>
+          </div>
+        </div>
+
+        <div class="testimoni-card">
+          <div class="testimoni-body">
+            <div class="testimoni-top">
+              <div class="avatar">KM</div>
+              <div>
+                <div class="testimoni-name">Koperasi Kelurahan Merah Putih Kayu Putih</div>
+                <div class="testimoni-sub">Koperasi Kelurahan Merah Putih Kayu Putih</div>
+              </div>
+            </div>
+            <div class="stars">★★★★★ <span class="views">(290 views)</span></div>
+            <div class="quote-title">"Koperasi Kelurahan Merah Putih Kayu Putih"</div>
+            <div class="quote-body">
+              Testimoni menampilkan identitas usaha dan ringkasan alamat sebagai bagian dari informasi pengguna layanan AuliaSoft.
+            </div>
+          </div>
+          <div class="testimoni-footer">
+            <span>31 Jan 2026</span>
+            <span class="verified">Verified ✓</span>
+          </div>
+        </div>
+
+        <div class="testimoni-card">
+          <div class="testimoni-body">
+            <div class="testimoni-top">
+              <div class="avatar">KS</div>
+              <div>
+                <div class="testimoni-name">kdmp sukamanah kec.sindangkasih</div>
+                <div class="testimoni-sub">kdmp sukamanah kec.sindangkasih</div>
+              </div>
+            </div>
+            <div class="stars">★★★★★ <span class="views">(252 views)</span></div>
+            <div class="quote-title">"kdmp sukamanah kec.sindangkasih"</div>
+            <div class="quote-body">
+              Testimoni layanan AuliaSoft menekankan bahwa pendampingan sangat responsif dan aplikasi mudah digunakan.
+            </div>
+          </div>
+          <div class="testimoni-footer">
+            <span>29 Jan 2026</span>
+            <span class="verified">Verified ✓</span>
+          </div>
+        </div>
+
+        <div class="testimoni-card">
+          <div class="testimoni-body">
+            <div class="testimoni-top">
+              <div class="avatar">KK</div>
+              <div>
+                <div class="testimoni-name">KDMP KERTA BUWANA ex. KUD Tut Wuri Handayani</div>
+                <div class="testimoni-sub">KDMP KERTA BUWANA ex. KUD Tut Wuri Handayani</div>
+              </div>
+            </div>
+            <div class="stars">★★★★★ <span class="views">(306 views)</span></div>
+            <div class="quote-title">"KDMP KERTA BUWANA ex. KUD Tut Wuri Handayani"</div>
+            <div class="quote-body">
+              Dengan menggunakan aplikasi AuliaSoft, pengguna menyampaikan bahwa laporan keuangan menjadi lebih cepat dan koreksi lebih mudah.
+            </div>
+          </div>
+          <div class="testimoni-footer">
+            <span>29 Jan 2026</span>
+            <span class="verified">Verified ✓</span>
+          </div>
+        </div>
+
+        <div class="testimoni-card">
+          <div class="testimoni-body">
+            <div class="testimoni-top">
+              <div class="avatar">KL</div>
+              <div>
+                <div class="testimoni-name">KKMP Latsari Kecamatan Tuban</div>
+                <div class="testimoni-sub">KKMP Latsari Kecamatan Tuban</div>
+              </div>
+            </div>
+            <div class="stars">★★★★★ <span class="views">(264 views)</span></div>
+            <div class="quote-title">"KKMP Latsari Kecamatan Tuban"</div>
+            <div class="quote-body">
+              Team Support AuliaSoft dinilai sangat responsif, komunikatif, dan profesional. Pendampingannya juga dinilai jelas.
+            </div>
+          </div>
+          <div class="testimoni-footer">
+            <span>26 Jan 2026</span>
+            <span class="verified">Verified ✓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="tag">FAQ</span>
+        <h2>Pertanyaan yang sering diajukan tentang aplikasi kasir toko.</h2>
+        <p>Pertanyaan berikut dipilih yang paling relevan untuk penggunaan kasir toko.</p>
+      </div>
+
+      <div class="faq-wrap">
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span>Apakah aplikasi kasir toko ini bisa digunakan tanpa internet?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-content">
+              Ya. Sistem utama berjalan sebagai <strong>offline desktop</strong>.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span>Apakah bisa digunakan dalam jaringan lokal toko?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-content">
+              Ya. Produk menampilkan <strong>Lisensi Multi User 1 jaringan LAN</strong>.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item active">
+          <button class="faq-question" type="button">
+            <span>Bagaimana cara pembayaran pemesanan aplikasi?</span>
+            <span class="faq-icon">−</span>
+          </button>
+          <div class="faq-answer" style="max-height:360px;">
+            <div class="faq-content">
+              Pembayaran dapat dilakukan melalui transfer bank berikut:
+              <div class="bank-box">
+                <p><strong>Bank:</strong> BRI</p>
+                <p><strong>No. Rekening:</strong> 789001005408534</p>
+                <p><strong>Atas Nama:</strong> PT MITRA AULIA INDONESIA</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span>Apakah pemilik toko bisa memantau laporan dari HP?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-content">
+              Tersedia <strong>Dashboard Pengurus / Owner</strong> dan opsi
+              <strong>Dashboard Web Online HP</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta-contact">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2>Gunakan aplikasi kasir toko yang lebih terpusat.</h2>
+          <p>
+            Kelola penjualan, stok, pembayaran, dan laporan toko dalam satu sistem
+            yang lebih rapi dan efisien.
+          </p>
+        </div>
+        <div>
+          <a href="#home" class="btn btn-primary">Kembali ke Atas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact-detail" class="contact-section">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="contact-header">
+          <span class="section-badge">Kontak</span>
+          <h2>Hubungi Kami</h2>
+          <p>
+            Untuk informasi lebih lanjut mengenai aplikasi kasir toko AuliaSoft A-POS,
+            Anda dapat menghubungi tim kami melalui kontak berikut.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-icon">📞</div>
+            <div>
+              <h3>WhatsApp</h3>
+              <p><a href="https://wa.me/6281241945881" target="_blank">+6281241945881</a></p>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <h3>Email</h3>
+              <p><a href="mailto:info.awlia@gmail.com">info.awlia@gmail.com</a></p>
+            </div>
+          </div>
+
+          <div class="contact-card contact-card-full">
+            <div class="contact-icon">📍</div>
+            <div>
+              <h3>Alamat Kantor</h3>
+              <p>
+                Rukan Anggrek merah 2 No 2<br>
+                Jln. Sekumpul Ujung, depan masjid Nurul Iman<br>
+                Ds. Indrasari Kec. Martapura Kota<br>
+                Kab. Banjar – Kalimantan Selatan<br>
+                Indonesia
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">🕒</div>
+            <div>
+              <h3>Jam Operasional</h3>
+              <p>Senin - Minggu: 07:00 WIB - 22:00 WIB</p>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">🛡️</div>
+            <div>
+              <h3>Dukungan</h3>
+              <p>
+                Instal dan pendampingan dapat dilakukan melalui online internet,
+                remote jarak jauh, dan WA support.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div>
+        <strong>Aplikasi Kasir Toko AuliaSoft A-POS</strong><br />
+        Transaksi, stok barang, pembayaran, dan laporan toko.
+      </div>
+      <div>
+        Solusi aplikasi kasir toko untuk operasional yang lebih efisien.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('show');
+    });
+
+    const navLinks = document.querySelectorAll('.nav-menu a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('show');
+      });
+    });
+
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const button = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+      const icon = item.querySelector('.faq-icon');
+
+      button.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+
+        faqItems.forEach(other => {
+          other.classList.remove('active');
+          other.querySelector('.faq-answer').style.maxHeight = null;
+          other.querySelector('.faq-icon').textContent = '+';
+        });
+
+        if (!isActive) {
+          item.classList.add('active');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+          icon.textContent = '−';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
